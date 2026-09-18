@@ -49,7 +49,7 @@ class ProductController extends Controller
             'usage' => 'nullable|string',
             'customisation' => 'nullable|string',
             'lead_time' => 'nullable|string',
-            'cover_image_path' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
         ]);
 
         $validated['slug'] = Str::slug($validated['name']);
@@ -58,16 +58,17 @@ class ProductController extends Controller
 
         $product = Product::create($validated);
 
-        if ($request->filled('cover_image_path')) {
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('products', 'public');
             ProductImage::create([
                 'product_id' => $product->id,
-                'path' => $request->input('cover_image_path'),
+                'path' => '/storage/' . $path,
                 'sort_order' => 1,
                 'is_cover' => true,
             ]);
         }
 
-        return redirect()->route('admin.products.index')->with('success', 'Product created successfully in SQLite!');
+        return redirect()->route('admin.products.index')->with('success', 'Product created successfully!');
     }
 
     /**
@@ -97,7 +98,7 @@ class ProductController extends Controller
             'usage' => 'nullable|string',
             'customisation' => 'nullable|string',
             'lead_time' => 'nullable|string',
-            'cover_image_path' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
         ]);
 
         $validated['slug'] = Str::slug($validated['name']);
@@ -106,17 +107,18 @@ class ProductController extends Controller
 
         $product->update($validated);
 
-        if ($request->filled('cover_image_path')) {
+        if ($request->hasFile('image')) {
             $product->images()->delete();
+            $path = $request->file('image')->store('products', 'public');
             ProductImage::create([
                 'product_id' => $product->id,
-                'path' => $request->input('cover_image_path'),
+                'path' => '/storage/' . $path,
                 'sort_order' => 1,
                 'is_cover' => true,
             ]);
         }
 
-        return redirect()->route('admin.products.index')->with('success', 'Product updated successfully in SQLite!');
+        return redirect()->route('admin.products.index')->with('success', 'Product updated successfully!');
     }
 
     /**
