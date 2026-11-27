@@ -1,4 +1,4 @@
-<section id="collections-section" class="relative z-40 min-h-screen w-full bg-[#f5f3ef] text-stone-900 flex flex-col justify-center px-6 md:px-16 lg:px-24 py-24 select-none">
+<section id="collections-section" class="relative z-40 min-h-screen w-full bg-[#f5f3ef] text-stone-900 flex flex-col justify-center px-6 md:px-16 lg:px-24 py-24">
     <div class="max-w-7xl mx-auto w-full">
         <!-- Top Section Header: Category Tag & Main Heading -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 items-start">
@@ -55,7 +55,7 @@
                     <!-- Top Right Image -->
                     <a href="{{ route('collections') }}" class="collection-card lg:col-start-2 lg:col-span-1 md:col-span-2 rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/living-room-main.png') }}" 
+                            src="{{ asset('assets/collections/living-room-main.webp') }}" 
                             alt="Living Room Yellow Architectural Armchair" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -70,7 +70,7 @@
                     <!-- Bottom Left Image -->
                     <a href="{{ route('collections') }}" class="collection-card rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/living-room-sub1.png') }}" 
+                            src="{{ asset('assets/collections/living-room-sub1.webp') }}" 
                             alt="Minimalist Wooden Fluted Credenza" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -85,7 +85,7 @@
                     <!-- Bottom Right Image -->
                     <a href="{{ route('collections') }}" class="collection-card rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/living-room-sub2.png') }}" 
+                            src="{{ asset('assets/collections/living-room-sub2.webp') }}" 
                             alt="Modular Wooden Wall Shelving Unit" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -103,7 +103,7 @@
                     <!-- Top Right Image -->
                     <a href="{{ route('collections') }}" class="collection-card lg:col-start-2 lg:col-span-1 md:col-span-2 rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/kitchen-main.png') }}" 
+                            src="{{ asset('assets/collections/kitchen-main.webp') }}" 
                             alt="Modern Minimalist Kitchen Island" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -118,7 +118,7 @@
                     <!-- Bottom Left Image -->
                     <a href="{{ route('collections') }}" class="collection-card rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/kitchen-sub1.png') }}" 
+                            src="{{ asset('assets/collections/kitchen-sub1.webp') }}" 
                             alt="Sleek kitchen counters and stools details" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -133,7 +133,7 @@
                     <!-- Bottom Right Image -->
                     <a href="{{ route('collections') }}" class="collection-card rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/kitchen-sub2.png') }}" 
+                            src="{{ asset('assets/collections/kitchen-sub2.webp') }}" 
                             alt="Minimalist wooden floating kitchen shelves" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -151,7 +151,7 @@
                     <!-- Top Right Image -->
                     <a href="{{ route('collections') }}" class="collection-card lg:col-start-2 lg:col-span-1 md:col-span-2 rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/bedroom-main.png') }}" 
+                            src="{{ asset('assets/collections/bedroom-main.webp') }}" 
                             alt="Architectural oak platform bed" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -166,7 +166,7 @@
                     <!-- Bottom Left Image -->
                     <a href="{{ route('collections') }}" class="collection-card rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/bedroom-sub1.png') }}" 
+                            src="{{ asset('assets/collections/bedroom-sub1.webp') }}" 
                             alt="Minimalist bedside table and designer lamp" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -181,7 +181,7 @@
                     <!-- Bottom Right Image -->
                     <a href="{{ route('collections') }}" class="collection-card rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/bedroom-sub2.png') }}" 
+                            src="{{ asset('assets/collections/bedroom-sub2.webp') }}" 
                             alt="Boucle lounge chair in bedroom corner" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -199,7 +199,7 @@
                     <!-- Top Right Image -->
                     <a href="{{ route('collections') }}" class="collection-card lg:col-start-2 lg:col-span-1 md:col-span-2 rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/office-main.png') }}" 
+                            src="{{ asset('assets/collections/office-main.webp') }}" 
                             alt="Premium home office setup with oak desk" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -214,7 +214,7 @@
                     <!-- Bottom Left Image -->
                     <a href="{{ route('collections') }}" class="collection-card rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/office-sub1.png') }}" 
+                            src="{{ asset('assets/collections/office-sub1.webp') }}" 
                             alt="Desk details and executive chair" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
@@ -229,7 +229,7 @@
                     <!-- Bottom Right Image -->
                     <a href="{{ route('collections') }}" class="collection-card rounded-2xl overflow-hidden shadow-xl aspect-square relative group bg-stone-200 cursor-pointer block">
                         <img 
-                            src="{{ asset('assets/collections/office-sub2.png') }}" 
+                            src="{{ asset('assets/collections/office-sub2.webp') }}" 
                             alt="Minimalist wooden storage credenza" 
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"

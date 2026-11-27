@@ -1,48 +1,63 @@
 @extends('layouts.app')
 
-@section('title', $category->name . ' — ABog')
-@section('meta_description', Str::limit($category->description, 150))
+@section('title', $category->name . ' — Bespoke Furniture | ABog')
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($category->description ?: ('Explore ABog ' . $category->name . ' furniture, made to order in Nigeria.')), 155))
 
 @section('content')
     <x-navbar />
 
-    <section class="relative bg-[#f5f3ef] px-6 py-24 md:px-16 lg:px-24 text-stone-900">
-        <div class="max-w-7xl mx-auto">
-            <p class="text-[#8c7b6d] font-sans font-semibold text-xs tracking-[0.2em] uppercase">{{ strtoupper($category->name) }}</p>
-            <h1 class="font-display font-black text-5xl md:text-6xl mt-6">{{ $category->name }}</h1>
-            <p class="mt-6 max-w-2xl text-stone-600">{{ $category->description }}</p>
-        </div>
-    </section>
+    <div class="bg-[#f5f3ef] text-stone-900" data-header-theme="light">
+        <section class="px-6 pb-12 pt-32 md:px-16 md:pt-40 lg:px-24">
+            <div class="mx-auto max-w-7xl">
+                <nav aria-label="Breadcrumb" class="mb-6 text-xs uppercase tracking-widest text-stone-500">
+                    <a href="{{ route('collections') }}" class="hover:text-[#8c7b6d]">Collections</a>
+                    <span aria-hidden="true" class="mx-2">/</span>
+                    <span class="text-stone-900" aria-current="page">{{ $category->name }}</span>
+                </nav>
+                <h1 class="font-display text-5xl font-black tracking-tight md:text-6xl">{{ $category->name }}</h1>
+                @if($category->description)
+                    <p class="mt-6 max-w-2xl text-lg text-stone-600">{{ $category->description }}</p>
+                @endif
+            </div>
+        </section>
 
-    <section class="px-6 py-12 md:px-16 lg:px-24">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                @foreach($products as $product)
-                    <div class="md:col-span-6 lg:col-span-4">
-                        <article class="rounded-lg overflow-hidden bg-white shadow-md">
+        <section class="px-6 pb-24 md:px-16 lg:px-24">
+            <div class="mx-auto max-w-7xl">
+                @forelse($products as $product)
+                    @if($loop->first)<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">@endif
+                        @php $img = $product->images->first(); @endphp
+                        <article class="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-shadow hover:shadow-xl">
                             <a href="{{ route('collections.product', [$category->slug, $product->slug]) }}" class="block">
-                                <div class="h-80 bg-stone-200 overflow-hidden">
-                                    @php $img = $product->images->first(); @endphp
+                                <div class="aspect-[4/3] overflow-hidden bg-stone-200">
                                     @if($img && $img->path)
-                                        <img src="{{ asset($img->path) }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
+                                        <img src="{{ asset($img->path) }}" alt="{{ $product->name }}" loading="lazy" decoding="async"
+                                            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                     @else
-                                        <div class="w-full h-full flex items-center justify-center text-stone-400">No image</div>
+                                        <div class="flex h-full w-full items-center justify-center text-sm text-stone-400">Image coming soon</div>
                                     @endif
                                 </div>
-                                <div class="p-4">
-                                    <h3 class="font-display font-semibold text-lg">{{ $product->name }}</h3>
-                                    <p class="text-sm text-stone-500 mt-2">{{ Str::limit($product->description, 140) }}</p>
-                                    <div class="mt-4">
-                                        <button class="inline-flex items-center gap-3 rounded-full bg-[#8c7b6d] px-4 py-2 text-white">REQUEST QUOTE</button>
-                                    </div>
+                                <div class="p-5">
+                                    <h2 class="font-display text-lg font-semibold text-stone-900">{{ $product->name }}</h2>
+                                    <p class="mt-2 text-sm text-stone-600">{{ \Illuminate\Support\Str::limit($product->description, 120) }}</p>
+                                    @if($product->lead_time)
+                                        <p class="mt-3 text-xs uppercase tracking-wider text-stone-500">Lead time: {{ $product->lead_time }}</p>
+                                    @endif
+                                    <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#8c7b6d]">View details <span aria-hidden="true">&rarr;</span></span>
                                 </div>
                             </a>
                         </article>
+                    @if($loop->last)</div>@endif
+                @empty
+                    <div class="rounded-2xl border border-dashed border-stone-300 p-10 text-center">
+                        <p class="font-display text-xl font-bold">New pieces are on the way.</p>
+                        <p class="mt-2 text-stone-600">Tell us what you need and we will make it for you.</p>
+                        <button type="button" data-product-title="General enquiry" data-product-category="{{ $category->name }}"
+                            class="open-quote-modal mt-6 inline-flex rounded-full bg-[#8c7b6d] px-7 py-3 text-sm font-semibold text-white hover:bg-[#7a6a5c]">Request a custom quote</button>
                     </div>
-                @endforeach
+                @endforelse
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
     <x-footer />
 @endsection

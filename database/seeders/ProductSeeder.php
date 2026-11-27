@@ -32,8 +32,8 @@ class ProductSeeder extends Seeder
                 'published' => true,
                 'display_order' => 1,
                 'images' => [
-                    'assets/collections/living-room-main.png',
-                    'assets/collections/living-room-sub1.png',
+                    'assets/collections/living-room-main.webp',
+                    'assets/collections/living-room-sub1.webp',
                 ],
             ],
             [
@@ -52,7 +52,7 @@ class ProductSeeder extends Seeder
                 'published' => true,
                 'display_order' => 2,
                 'images' => [
-                    'assets/collections/executive-office.png',
+                    'assets/collections/office-main.webp',
                 ],
             ],
             [
@@ -71,7 +71,7 @@ class ProductSeeder extends Seeder
                 'published' => true,
                 'display_order' => 3,
                 'images' => [
-                    'assets/collections/dining-hospitality.png',
+                    'assets/collections/kitchen-main.webp',
                 ],
             ],
         ];

@@ -1,128 +1,120 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products - ABog Admin</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-stone-50 font-sans text-stone-900 flex h-screen overflow-hidden">
+@extends('layouts.admin')
 
-    <!-- Sidebar -->
-    <aside class="w-64 bg-stone-950 text-stone-300 flex flex-col hidden md:flex">
-        <div class="h-16 flex items-center px-6 border-b border-stone-800">
-            <h1 class="text-xl font-black tracking-widest text-white font-display">ABOG ADMIN</h1>
+@section('title', 'Products')
+@section('heading', 'Products')
+@section('subheading', 'Everything visitors can browse and request a quote for.')
+
+@section('actions')
+    <a href="{{ route('admin.products.create') }}" class="inline-flex items-center rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#8c7b6d]">+ Add product</a>
+@endsection
+
+@section('content')
+    <form method="GET" action="{{ route('admin.products.index') }}" class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-4">
+        <input type="search" name="q" value="{{ $search }}" placeholder="Search name or URL…" aria-label="Search products"
+            class="rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-base sm:col-span-2 sm:text-sm">
+        <select name="category" aria-label="Filter by category" class="rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-base sm:text-sm">
+            <option value="">All categories</option>
+            @foreach ($categories as $category)
+                <option value="{{ $category->id }}" @selected($categoryId === $category->id)>{{ $category->name }}</option>
+            @endforeach
+        </select>
+        <div class="flex gap-2">
+            <select name="status" aria-label="Filter by status" class="min-w-0 flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-base sm:text-sm">
+                <option value="">Any status</option>
+                <option value="published" @selected($status === 'published')>Live</option>
+                <option value="draft" @selected($status === 'draft')>Draft</option>
+            </select>
+            <button type="submit" class="rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white">Filter</button>
         </div>
-        <nav class="flex-1 py-6 space-y-2 px-4 overflow-y-auto">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-2.5 hover:bg-stone-800 hover:text-white rounded-md transition-colors">
-                <span class="mr-3">📊</span> Dashboard
-            </a>
-            <a href="{{ route('admin.products.index') }}" class="flex items-center px-4 py-2.5 bg-stone-800 text-white rounded-md transition-colors">
-                <span class="mr-3">🛋️</span> Products
-            </a>
-            <a href="{{ route('admin.quotes.index') }}" class="flex items-center px-4 py-2.5 hover:bg-stone-800 hover:text-white rounded-md transition-colors">
-                <span class="mr-3">📨</span> Quotes & Orders
-            </a>
-        </nav>
-        <div class="p-4 border-t border-stone-800">
-            <div class="flex items-center justify-between">
-                <span class="text-sm">{{ auth()->user()->name }}</span>
-                <form method="POST" action="{{ route('admin.logout') }}">
-                    @csrf
-                    <button type="submit" class="text-xs text-stone-500 hover:text-white">Logout</button>
-                </form>
-            </div>
+    </form>
+
+    @if ($products->isEmpty())
+        <div class="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center">
+            <p class="font-bold">No products found</p>
+            <p class="mt-1 text-sm text-stone-500">{{ $categories->isEmpty() ? 'Create a category first, then add your first product.' : 'Try a different filter, or add a new product.' }}</p>
+            <a href="{{ $categories->isEmpty() ? route('admin.categories.create') : route('admin.products.create') }}" class="mt-4 inline-flex rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white">{{ $categories->isEmpty() ? 'Create a category' : 'Add a product' }}</a>
         </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="flex-1 flex flex-col h-screen overflow-hidden">
-        <!-- Header -->
-        <header class="h-16 bg-white border-b border-stone-200 flex items-center justify-between px-8">
-            <h2 class="text-lg font-medium">Product Management</h2>
-            <a href="{{ route('admin.products.create') }}" class="inline-flex items-center gap-2 rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-stone-800">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
-                </svg>
-                Add Product
-            </a>
-        </header>
-
-        <!-- Scrollable content -->
-        <div class="flex-1 overflow-y-auto p-8">
-            <div class="max-w-7xl mx-auto space-y-6">
-
-                @if(session('success'))
-                    <div class="rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-                        {{ session('success') }}
+    @else
+        {{-- Mobile: cards --}}
+        <ul class="space-y-3 md:hidden">
+            @foreach ($products as $product)
+                <li class="rounded-2xl border border-stone-200 bg-white p-4">
+                    <div class="flex gap-3">
+                        @if ($product->cover_url)
+                            <img src="{{ $product->cover_url }}" alt="" class="h-16 w-16 shrink-0 rounded-lg object-cover" loading="lazy">
+                        @else
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-xs text-stone-400">No photo</div>
+                        @endif
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate font-bold">{{ $product->name }}</p>
+                            <p class="truncate text-sm text-stone-500">{{ $product->category->name ?? 'No category' }}</p>
+                            <span class="mt-1 inline-flex rounded-full px-2 py-0.5 text-xs font-semibold {{ $product->published ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-700' }}">{{ $product->published ? 'Live' : 'Draft' }}</span>
+                        </div>
                     </div>
-                @endif
-                
-                <div class="bg-white rounded-xl shadow-sm border border-stone-100 overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-left">
-                            <thead class="text-xs text-stone-500 uppercase bg-stone-50 border-b border-stone-100">
-                                <tr>
-                                    <th class="px-6 py-4 font-medium">Image</th>
-                                    <th class="px-6 py-4 font-medium">Title</th>
-                                    <th class="px-6 py-4 font-medium">Category</th>
-                                    <th class="px-6 py-4 font-medium">Dimensions</th>
-                                    <th class="px-6 py-4 font-medium text-center">Featured</th>
-                                    <th class="px-6 py-4 font-medium text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-stone-100">
-                                @forelse($products as $prod)
-                                <tr class="hover:bg-stone-50 transition-colors">
-                                    <td class="px-6 py-4">
-                                        @if($prod->images->first())
-                                            <img src="{{ asset($prod->images->first()->path) }}" alt="{{ $prod->name }}" class="h-10 w-14 rounded object-cover border border-stone-200">
-                                        @else
-                                            <div class="flex h-10 w-14 items-center justify-center rounded bg-stone-100 text-xs text-stone-400 border border-stone-200">N/A</div>
-                                        @endif
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <p class="font-medium text-stone-900">{{ $prod->name }}</p>
-                                    </td>
-                                    <td class="px-6 py-4 text-stone-500">
-                                        <span class="inline-flex items-center rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-800">
-                                            {{ $prod->category ? $prod->category->name : 'Uncategorized' }}
-                                        </span>
-                                    </td>
-                                    <td class="px-6 py-4 text-stone-500">{{ $prod->dimensions ?? 'N/A' }}</td>
-                                    <td class="px-6 py-4 text-center">
-                                        @if($prod->featured)
-                                            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-                                        @else
-                                            <span class="inline-flex h-2 w-2 rounded-full bg-stone-300"></span>
-                                        @endif
-                                    </td>
-                                    <td class="px-6 py-4 text-right">
-                                        <div class="flex justify-end gap-3">
-                                            <a href="{{ route('admin.products.edit', $prod->id) }}" class="text-[#8c7b6d] hover:text-stone-900">Edit</a>
-                                            <form action="{{ route('admin.products.destroy', $prod->id) }}" method="POST" onsubmit="return confirm('Delete this product?');" class="inline">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="text-red-500 hover:text-red-700">Delete</button>
-                                            </form>
-                                        </div>
-                                    </td>
-                                </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="6" class="px-6 py-12 text-center text-stone-500">
-                                        No products found. Click "Add Product" to create one.
-                                    </td>
-                                </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
+                    <div class="mt-3 grid grid-cols-3 gap-2 text-center text-sm font-semibold">
+                        <a href="{{ route('admin.products.edit', $product) }}" class="rounded-lg bg-stone-900 py-2.5 text-white">Edit</a>
+                        <form method="POST" action="{{ route('admin.products.toggle', $product) }}">@csrf @method('PATCH')
+                            <button class="w-full rounded-lg border border-stone-300 py-2.5">{{ $product->published ? 'Unpublish' : 'Publish' }}</button>
+                        </form>
+                        <form method="POST" action="{{ route('admin.products.destroy', $product) }}" data-confirm="Delete &quot;{{ $product->name }}&quot; and its photos? This cannot be undone.">@csrf @method('DELETE')
+                            <button class="w-full rounded-lg border border-red-200 py-2.5 text-red-700">Delete</button>
+                        </form>
                     </div>
-                </div>
+                </li>
+            @endforeach
+        </ul>
 
-            </div>
+        {{-- Desktop: table --}}
+        <div class="hidden overflow-hidden rounded-2xl border border-stone-200 bg-white md:block">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-stone-50 text-xs uppercase tracking-wider text-stone-500">
+                    <tr>
+                        <th scope="col" class="px-5 py-3">Product</th>
+                        <th scope="col" class="px-5 py-3">Category</th>
+                        <th scope="col" class="px-5 py-3">Status</th>
+                        <th scope="col" class="px-5 py-3 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100">
+                    @foreach ($products as $product)
+                        <tr class="hover:bg-stone-50">
+                            <td class="px-5 py-3">
+                                <div class="flex items-center gap-3">
+                                    @if ($product->cover_url)
+                                        <img src="{{ $product->cover_url }}" alt="" class="h-12 w-12 rounded-lg object-cover" loading="lazy">
+                                    @else
+                                        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-stone-100 text-[10px] text-stone-400">None</div>
+                                    @endif
+                                    <div>
+                                        <a href="{{ route('admin.products.edit', $product) }}" class="font-semibold hover:text-[#8c7b6d]">{{ $product->name }}</a>
+                                        <p class="text-xs text-stone-500">/{{ $product->slug }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-5 py-3 text-stone-600">{{ $product->category->name ?? '—' }}</td>
+                            <td class="px-5 py-3">
+                                <span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $product->published ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-700' }}">{{ $product->published ? 'Live' : 'Draft' }}</span>
+                            </td>
+                            <td class="px-5 py-3">
+                                <div class="flex items-center justify-end gap-2">
+                                    @if ($product->published && $product->category)
+                                        <a href="{{ route('collections.product', [$product->category->slug, $product->slug]) }}" target="_blank" rel="noopener" class="rounded-lg px-3 py-1.5 text-stone-600 hover:bg-stone-100">View</a>
+                                    @endif
+                                    <form method="POST" action="{{ route('admin.products.toggle', $product) }}">@csrf @method('PATCH')
+                                        <button class="rounded-lg px-3 py-1.5 text-stone-600 hover:bg-stone-100">{{ $product->published ? 'Unpublish' : 'Publish' }}</button>
+                                    </form>
+                                    <a href="{{ route('admin.products.edit', $product) }}" class="rounded-lg bg-stone-900 px-3 py-1.5 font-semibold text-white hover:bg-[#8c7b6d]">Edit</a>
+                                    <form method="POST" action="{{ route('admin.products.destroy', $product) }}" data-confirm="Delete &quot;{{ $product->name }}&quot; and its photos? This cannot be undone.">@csrf @method('DELETE')
+                                        <button class="rounded-lg px-3 py-1.5 text-red-700 hover:bg-red-50">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
-    </main>
 
-</body>
-</html>
+        {{ $products->links('vendor.pagination.admin') }}
+    @endif
+@endsection

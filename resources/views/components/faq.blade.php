@@ -1,5 +1,5 @@
 <section id="faq-section"
-    class="relative z-40 w-full bg-[#121212] text-stone-100 py-24 px-6 md:px-16 lg:px-24 border-t border-stone-800 select-none">
+    class="relative z-40 w-full bg-[#121212] text-stone-100 py-24 px-6 md:px-16 lg:px-24 border-t border-stone-800">
     <div class="max-w-5xl mx-auto">
         <!-- Section Header -->
         <div class="mb-16 md:mb-20">

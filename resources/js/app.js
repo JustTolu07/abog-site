@@ -6,6 +6,7 @@ import { initProjects } from './animations/projects';
 import { initExperience } from './animations/experience';
 import { initAbout } from './animations/about';
 import { initProcess } from './animations/process';
+import { initQuote } from './animations/quote';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -40,6 +41,7 @@ function initSmoothScroll() {
     });
 
     window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    window.__lenis = lenis;
     return lenis;
 }
 
@@ -52,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initExperience();
     initAbout();
     initProcess();
+    initQuote();
 
     ScrollTrigger.refresh();
     setTimeout(() => ScrollTrigger.refresh(), 300);

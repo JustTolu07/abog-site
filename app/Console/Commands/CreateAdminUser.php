@@ -2,50 +2,45 @@
 
 namespace App\Console\Commands;
 
+use App\Models\User;
 use Illuminate\Console\Command;
 
 class CreateAdminUser extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
     protected $signature = 'make:admin {email} {password}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Create a new admin user';
+    protected $description = 'Create an admin user, or reset the password of an existing one (min 10 characters)';
 
-    /**
-     * Execute the console command.
-     */
-    public function handle()
+    public function handle(): int
     {
-        $email = $this->argument('email');
-        $password = $this->argument('password');
+        $email = (string) $this->argument('email');
+        $password = (string) $this->argument('password');
 
-        $user = \App\Models\User::firstOrCreate(
-            ['email' => $email],
-            [
-                'name' => 'Admin User',
-                'password' => \Illuminate\Support\Facades\Hash::make($password),
-                'is_admin' => true,
-            ]
-        );
+        if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $this->error('That is not a valid email address.');
 
-        // If the user already existed but wasn't an admin, make them one and update password
-        if (!$user->wasRecentlyCreated) {
-            $user->update([
-                'password' => \Illuminate\Support\Facades\Hash::make($password),
-                'is_admin' => true,
-            ]);
-            $this->info("Admin user updated successfully.");
-        } else {
-            $this->info("Admin user created successfully.");
+            return self::FAILURE;
         }
+
+        if (strlen($password) < 10) {
+            $this->error('Use a password of at least 10 characters.');
+
+            return self::FAILURE;
+        }
+
+        $user = User::where('email', $email)->first() ?? new User();
+        $existed = $user->exists;
+
+        // forceFill: is_admin is intentionally not mass-assignable. The 'hashed' cast hashes the password.
+        $user->forceFill([
+            'name' => $user->name ?: 'Administrator',
+            'email' => $email,
+            'password' => $password,
+            'is_admin' => true,
+        ])->save();
+
+        $this->info($existed ? 'Admin user updated.' : 'Admin user created.');
+
+        return self::SUCCESS;
     }
 }

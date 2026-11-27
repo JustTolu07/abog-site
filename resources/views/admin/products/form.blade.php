@@ -1,141 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $product->exists ? 'Edit Product' : 'Create Product' }} - ABog Admin</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-stone-50 font-sans text-stone-900 flex h-screen overflow-hidden">
+@extends('layouts.admin')
 
-    <!-- Sidebar -->
-    <aside class="w-64 bg-stone-950 text-stone-300 flex flex-col hidden md:flex">
-        <div class="h-16 flex items-center px-6 border-b border-stone-800">
-            <h1 class="text-xl font-black tracking-widest text-white font-display">ABOG ADMIN</h1>
+@php
+    $editing = $product->exists;
+    $submitted = old('name') !== null; // true after a failed validation, so unchecked boxes stay unchecked
+    $input = 'w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-base focus:border-[#8c7b6d] focus:outline-none focus:ring-2 focus:ring-[#8c7b6d]/30 sm:text-sm';
+    $label = 'mb-1 block text-sm font-semibold';
+@endphp
+
+@section('title', $editing ? 'Edit product' : 'New product')
+@section('heading', $editing ? 'Edit product' : 'New product')
+@section('subheading', $editing ? $product->name : 'Add a piece to the collection.')
+
+@section('actions')
+    <a href="{{ route('admin.products.index') }}" class="text-sm font-semibold text-stone-600 hover:text-stone-900">&larr; All products</a>
+@endsection
+
+@section('content')
+    @if ($categories->isEmpty())
+        <div class="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900">
+            You need at least one category before adding products.
+            <a href="{{ route('admin.categories.create') }}" class="font-semibold underline">Create a category</a>.
         </div>
-        <nav class="flex-1 py-6 space-y-2 px-4 overflow-y-auto">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-2.5 hover:bg-stone-800 hover:text-white rounded-md transition-colors">
-                <span class="mr-3">📊</span> Dashboard
-            </a>
-            <a href="{{ route('admin.products.index') }}" class="flex items-center px-4 py-2.5 bg-stone-800 text-white rounded-md transition-colors">
-                <span class="mr-3">🛋️</span> Products
-            </a>
-            <a href="{{ route('admin.quotes.index') }}" class="flex items-center px-4 py-2.5 hover:bg-stone-800 hover:text-white rounded-md transition-colors">
-                <span class="mr-3">📨</span> Quotes & Orders
-            </a>
-        </nav>
-        <div class="p-4 border-t border-stone-800">
-            <div class="flex items-center justify-between">
-                <span class="text-sm">{{ auth()->user()->name }}</span>
-                <form method="POST" action="{{ route('admin.logout') }}">
-                    @csrf
-                    <button type="submit" class="text-xs text-stone-500 hover:text-white">Logout</button>
-                </form>
+    @else
+    <form method="POST" enctype="multipart/form-data" novalidate
+        action="{{ $editing ? route('admin.products.update', $product) : route('admin.products.store') }}" class="space-y-6">
+        @csrf
+        @if ($editing) @method('PUT') @endif
+
+        <section class="space-y-5 rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
+            <h2 class="font-bold">Basics</h2>
+            <div>
+                <label for="name" class="{{ $label }}">Product name <span class="text-red-600">*</span></label>
+                <input id="name" name="name" value="{{ old('name', $product->name) }}" required maxlength="255" class="{{ $input }}">
             </div>
-        </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="flex-1 flex flex-col h-screen overflow-hidden">
-        <!-- Header -->
-        <header class="h-16 bg-white border-b border-stone-200 flex items-center px-8">
-            <a href="{{ route('admin.products.index') }}" class="text-sm text-stone-500 hover:text-stone-900">&larr; Back to Products</a>
-            <h2 class="text-lg font-medium ml-6">{{ $product->exists ? 'Edit Product' : 'Create New Product' }}</h2>
-        </header>
-
-        <!-- Scrollable content -->
-        <div class="flex-1 overflow-y-auto p-8">
-            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-stone-100 p-8">
-                
-                @if ($errors->any())
-                    <div class="mb-6 p-4 rounded-md bg-red-50 border border-red-200">
-                        <ul class="list-disc pl-5 text-sm text-red-700">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                <form action="{{ $product->exists ? route('admin.products.update', $product->id) : route('admin.products.store') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
-                    @csrf
-                    @if($product->exists)
-                        @method('PUT')
-                    @endif
-
-                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-stone-500 font-medium">Product Title *</label>
-                            <input type="text" name="name" value="{{ old('name', $product->name) }}" required class="mt-2 w-full rounded-md border border-stone-300 px-4 py-2.5 text-stone-900 focus:border-stone-500 focus:ring-0">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-stone-500 font-medium">Category *</label>
-                            <select name="category_id" required class="mt-2 w-full rounded-md border border-stone-300 px-4 py-2.5 text-stone-900 focus:border-stone-500 focus:ring-0">
-                                <option value="">Select Category</option>
-                                @foreach($categories as $cat)
-                                    <option value="{{ $cat->id }}" {{ old('category_id', $product->category_id) == $cat->id ? 'selected' : '' }}>
-                                        {{ $cat->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-stone-500 font-medium">Description *</label>
-                        <textarea name="description" rows="4" required class="mt-2 w-full rounded-md border border-stone-300 px-4 py-2.5 text-stone-900 focus:border-stone-500 focus:ring-0">{{ old('description', $product->description) }}</textarea>
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-stone-500 font-medium">Materials</label>
-                            <input type="text" name="materials" value="{{ old('materials', $product->materials) }}" placeholder="e.g. Solid Mahogany" class="mt-2 w-full rounded-md border border-stone-300 px-4 py-2.5 text-stone-900 focus:border-stone-500 focus:ring-0">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-stone-500 font-medium">Dimensions</label>
-                            <input type="text" name="dimensions" value="{{ old('dimensions', $product->dimensions) }}" placeholder="e.g. 320cm W x 105cm D" class="mt-2 w-full rounded-md border border-stone-300 px-4 py-2.5 text-stone-900 focus:border-stone-500 focus:ring-0">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs uppercase tracking-wider text-stone-500 font-medium">Finish</label>
-                            <input type="text" name="finish" value="{{ old('finish', $product->finish) }}" placeholder="e.g. Matte Walnut" class="mt-2 w-full rounded-md border border-stone-300 px-4 py-2.5 text-stone-900 focus:border-stone-500 focus:ring-0">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider text-stone-500 font-medium">Product Image</label>
-                        @if($product->images->first())
-                            <div class="mt-2 mb-4">
-                                <img src="{{ asset($product->images->first()->path) }}" class="h-32 object-cover rounded border border-stone-200">
-                            </div>
-                        @endif
-                        <input type="file" name="image" accept="image/*" class="mt-2 block w-full text-sm text-stone-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-stone-100 file:text-stone-700 hover:file:bg-stone-200">
-                        <p class="mt-1 text-xs text-stone-500">Upload a new image to replace the current one. Max size 10MB.</p>
-                    </div>
-
-                    <div class="flex items-center gap-8 pt-4">
-                        <label class="inline-flex items-center gap-3 text-sm text-stone-700">
-                            <input type="checkbox" name="featured" value="1" {{ old('featured', $product->featured) ? 'checked' : '' }} class="h-4 w-4 rounded border-stone-300 text-stone-900 focus:ring-stone-900">
-                            <span>Featured Product</span>
-                        </label>
-                        <label class="inline-flex items-center gap-3 text-sm text-stone-700">
-                            <input type="checkbox" name="published" value="1" {{ old('published', $product->published ?? true) ? 'checked' : '' }} class="h-4 w-4 rounded border-stone-300 text-stone-900 focus:ring-stone-900">
-                            <span>Published</span>
-                        </label>
-                    </div>
-
-                    <div class="flex justify-end gap-4 border-t border-stone-100 pt-8 mt-8">
-                        <a href="{{ route('admin.products.index') }}" class="rounded-md border border-stone-300 px-6 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-50">Cancel</a>
-                        <button type="submit" class="rounded-md bg-stone-900 px-6 py-2.5 text-sm font-medium text-white hover:bg-stone-800">
-                            {{ $product->exists ? 'Update Product' : 'Save Product' }}
-                        </button>
-                    </div>
-                </form>
+            <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                    <label for="category_id" class="{{ $label }}">Category <span class="text-red-600">*</span></label>
+                    <select id="category_id" name="category_id" required class="{{ $input }}">
+                        <option value="">Choose…</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}" @selected((int) old('category_id', $product->category_id) === $category->id)>{{ $category->name }}{{ $category->active ? '' : ' (hidden)' }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label for="display_order" class="{{ $label }}">Display order</label>
+                    <input id="display_order" name="display_order" type="number" min="0" inputmode="numeric" value="{{ old('display_order', $product->display_order ?? 0) }}" class="{{ $input }}">
+                    <p class="mt-1 text-xs text-stone-500">Lower numbers appear first.</p>
+                </div>
             </div>
-        </div>
-    </main>
+            <div>
+                <label for="description" class="{{ $label }}">Description <span class="text-red-600">*</span></label>
+                <textarea id="description" name="description" rows="5" required maxlength="5000" class="{{ $input }}">{{ old('description', $product->description) }}</textarea>
+            </div>
+        </section>
 
-</body>
-</html>
+        <section class="space-y-5 rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
+            <h2 class="font-bold">Specifications <span class="text-sm font-normal text-stone-500">(shown on the product page)</span></h2>
+            <div class="grid gap-5 sm:grid-cols-2">
+                @foreach (['materials' => 'Materials', 'finish' => 'Finish', 'dimensions' => 'Dimensions', 'colour' => 'Colour', 'usage' => 'Best for', 'lead_time' => 'Lead time'] as $field => $text)
+                    <div>
+                        <label for="{{ $field }}" class="{{ $label }}">{{ $text }}</label>
+                        <input id="{{ $field }}" name="{{ $field }}" value="{{ old($field, $product->$field) }}" maxlength="255" class="{{ $input }}">
+                    </div>
+                @endforeach
+            </div>
+            <div>
+                <label for="customisation" class="{{ $label }}">Customisation options</label>
+                <textarea id="customisation" name="customisation" rows="2" maxlength="1000" class="{{ $input }}">{{ old('customisation', $product->customisation) }}</textarea>
+            </div>
+        </section>
+
+        <section class="space-y-5 rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
+            <h2 class="font-bold">Photos</h2>
+
+            @if ($editing && $product->images->isNotEmpty())
+                <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    @foreach ($product->images as $image)
+                        <li class="rounded-xl border border-stone-200 p-2">
+                            <img src="{{ $image->url }}" alt="" class="aspect-square w-full rounded-lg object-cover" loading="lazy">
+                            <label class="mt-2 flex cursor-pointer items-center gap-2 text-xs font-medium">
+                                <input type="radio" name="cover_image_id" value="{{ $image->id }}" @checked((int) old('cover_image_id', $product->images->firstWhere('is_cover', true)?->id ?? $product->images->first()->id) === $image->id)> Cover photo
+                            </label>
+                            <label class="mt-1 flex cursor-pointer items-center gap-2 text-xs text-red-700">
+                                <input type="checkbox" name="remove_images[]" value="{{ $image->id }}"> Remove
+                            </label>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+
+            <div>
+                <label for="images" class="{{ $label }}">{{ $editing ? 'Add more photos' : 'Upload photos' }}</label>
+                <input id="images" name="images[]" type="file" multiple accept="image/jpeg,image/png,image/webp" data-preview="#image-previews"
+                    class="block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-stone-900 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white hover:file:bg-[#8c7b6d]">
+                <p class="mt-1 text-xs text-stone-500">JPG, PNG or WebP, up to 5 MB each (max 8). The first photo is the cover unless you pick another.</p>
+                <div id="image-previews" class="mt-3 flex flex-wrap gap-2"></div>
+            </div>
+        </section>
+
+        <section class="space-y-4 rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
+            <h2 class="font-bold">Visibility</h2>
+            <label class="flex items-start gap-3">
+                <input type="checkbox" name="published" value="1" class="mt-1 h-5 w-5 rounded" @checked($submitted ? old('published') : $product->published)>
+                <span><span class="font-semibold">Published</span><span class="block text-sm text-stone-500">Visible on the website. Untick to keep it as a draft.</span></span>
+            </label>
+            <label class="flex items-start gap-3">
+                <input type="checkbox" name="featured" value="1" class="mt-1 h-5 w-5 rounded" @checked($submitted ? old('featured') : $product->featured)>
+                <span><span class="font-semibold">Featured</span><span class="block text-sm text-stone-500">Mark as a highlight piece.</span></span>
+            </label>
+            @if ($editing)
+                <div>
+                    <label for="slug" class="{{ $label }}">Page address</label>
+                    <input id="slug" name="slug" value="{{ old('slug', $product->slug) }}" maxlength="255" class="{{ $input }}">
+                    <p class="mt-1 text-xs text-stone-500">Changing this breaks links that were already shared or indexed by Google.</p>
+                </div>
+            @endif
+        </section>
+
+        <div class="sticky bottom-0 -mx-4 flex gap-3 border-t border-stone-200 bg-stone-100/95 px-4 py-4 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+            <button type="submit" class="flex-1 rounded-lg bg-stone-900 px-6 py-3 text-sm font-semibold text-white hover:bg-[#8c7b6d] sm:flex-none">{{ $editing ? 'Save changes' : 'Create product' }}</button>
+            <a href="{{ route('admin.products.index') }}" class="rounded-lg border border-stone-300 bg-white px-6 py-3 text-sm font-semibold">Cancel</a>
+        </div>
+    </form>
+    @endif
+@endsection

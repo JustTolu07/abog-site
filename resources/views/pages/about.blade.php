@@ -71,7 +71,7 @@
                     <p class="about-kicker">02 — MEET THE FOUNDER</p>
                     <figure
                         class="about-founder-image relative mt-10 aspect-[4/5] max-w-sm overflow-hidden bg-stone-900 md:mt-16">
-                        <img src="{{ asset('assets/abog-boss.png') }}" alt="Abidoun Ogunleye, founder of ABog"
+                        <img src="{{ asset('assets/abog-boss.webp') }}" alt="Abidoun Ogunleye, founder of ABog"
                             class="h-full w-full object-cover" loading="lazy">
                         <figcaption
                             class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/90 p-5 pt-16 text-xs uppercase tracking-[.18em] text-stone-300">
@@ -106,7 +106,7 @@
                 </div>
                 <div class="mt-16 grid gap-12 lg:grid-cols-12">
                     <figure class="about-project-image relative aspect-[4/3] overflow-hidden bg-stone-200 lg:col-span-6">
-                        <img src="{{ asset('assets/projects/umaiha/conso2.jpg') }}"
+                        <img src="{{ asset('assets/projects/umaiha/conso2.webp') }}"
                             alt="ABog-made interior space" class="h-[112%] w-full object-cover" loading="lazy">
                     </figure>
                     <div class="flex flex-col justify-center lg:col-span-5 lg:col-start-8">
@@ -135,7 +135,7 @@
                     <div
                         class="about-team-grid grid gap-px overflow-hidden border border-stone-700 bg-stone-700 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
                         <article class="about-team-card relative min-h-[24rem] overflow-hidden bg-stone-950 p-6"><img
-                                src="{{ asset('assets/abog-boss.png') }}" alt="Abidoun Ogunleye, founder of ABog"
+                                src="{{ asset('assets/abog-boss.webp') }}" alt="Abidoun Ogunleye, founder of ABog"
                                 class="absolute inset-0 h-full w-full object-cover opacity-60">
                             <div class="absolute inset-0 bg-gradient-to-t from-stone-950 to-transparent"></div>
                             <div class="relative flex h-full min-h-[19rem] flex-col justify-end">
@@ -148,21 +148,21 @@
                         </article>
                         <article class="about-team-card bg-stone-900 p-6">
                             <p class="text-xs font-semibold uppercase tracking-[.2em] text-[#8c7b6d]">02 — The makers</p>
-                            <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-18.jpg') }}"
+                            <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-18.webp') }}"
                                 alt="ABog craftsmanship detail" class="mt-8 aspect-square w-full object-cover">
                             <p class="mt-6 text-sm leading-relaxed text-stone-400">The hands and care that turn material
                                 into work made to live with.</p>
                         </article>
                         <article class="about-team-card bg-stone-900 p-6">
                             <p class="text-xs font-semibold uppercase tracking-[.2em] text-[#8c7b6d]">03 — The design team
-                            </p><img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-03.jpg') }}"
+                            </p><img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-03.webp') }}"
                                 alt="ABog design detail" class="mt-8 aspect-square w-full object-cover">
                             <p class="mt-6 text-sm leading-relaxed text-stone-400">The minds that translate how people live
                                 into spaces that work beautifully.</p>
                         </article>
                         <article class="about-team-card bg-stone-900 p-6">
                             <p class="text-xs font-semibold uppercase tracking-[.2em] text-[#8c7b6d]">04 — Project teams</p>
-                            <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-07.jpg') }}"
+                            <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-07.webp') }}"
                                 alt="ABog project installation detail" class="mt-8 aspect-square w-full object-cover">
                             <p class="mt-6 text-sm leading-relaxed text-stone-400">The people who solve, coordinate and
                                 bring the work into the world.</p>
@@ -171,10 +171,10 @@
                 </div>
                 <div class="mt-16 grid grid-cols-2 gap-4 md:gap-8 lg:grid-cols-12">
                     <figure class="about-people-image col-span-1 overflow-hidden bg-stone-800 lg:col-span-4 lg:mt-20"><img
-                            src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-05.jpg') }}"
+                            src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-05.webp') }}"
                             alt="Detail from an ABog project" class="h-full w-full object-cover" loading="lazy"></figure>
                     <figure class="about-people-image col-span-1 overflow-hidden bg-stone-800 lg:col-span-4"><img
-                            src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-18.jpg') }}"
+                            src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-18.webp') }}"
                             alt="ABog project interior detail" class="h-full w-full object-cover" loading="lazy"></figure>
                     <div class="col-span-2 flex items-center lg:col-span-4">
                         <div class="space-y-5 pt-10 text-base leading-relaxed text-stone-400 md:text-lg lg:pt-0">
@@ -231,7 +231,7 @@
                     <div
                         class="relative min-h-[31rem] overflow-hidden border border-stone-800 bg-stone-900 lg:col-span-4 lg:col-start-9">
                         <div class="about-grain-image absolute inset-0"><img
-                                src="{{ asset('assets/collections/living-room-sub1.png') }}"
+                                src="{{ asset('assets/collections/living-room-sub1.webp') }}"
                                 alt="Detail of ABog furniture craftsmanship" class="h-[118%] w-full object-cover"
                                 loading="lazy"></div>
                         <div class="about-grid-overlay absolute inset-0"></div>
@@ -284,7 +284,7 @@
                         </div>
                     </div>
                     <div class="flex flex-col justify-end md:col-span-5 md:col-start-8">
-                        <p class="font-display text-7xl font-black leading-none tracking-tighter md:text-9xl">ABOG</p>
+                        <p class="font-display text-7xl font-black leading-none tracking-tighter md:text-9xl" aria-hidden="true">ABOG</p>
                         <p class="mt-5 text-sm font-semibold uppercase tracking-[.2em] text-[#8c7b6d]">Since 1990.</p>
                         <p class="mt-3 max-w-xs text-sm leading-relaxed text-stone-400">Made with experience.<br>Built for
                             what comes next.</p><a href="{{ route('projects') }}"
@@ -297,7 +297,7 @@
         </section>
     </article>
     <section id="faq-section"
-        class="relative z-40 w-full bg-[#121212] text-stone-100 py-24 px-6 md:px-16 lg:px-24 border-t border-stone-800 select-none">
+        class="relative z-40 w-full bg-[#121212] text-stone-100 py-24 px-6 md:px-16 lg:px-24 border-t border-stone-800">
         <div class="max-w-5xl mx-auto">
             <!-- Section Header -->
             <div class="mb-16 md:mb-20">

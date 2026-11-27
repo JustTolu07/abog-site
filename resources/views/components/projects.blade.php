@@ -1,5 +1,5 @@
 <section id="projects-section"
-    class="relative z-40 min-h-screen w-full bg-[#f5f3ef] text-stone-900 flex flex-col justify-center px-6 md:px-16 lg:px-24 py-24 select-none">
+    class="relative z-40 min-h-screen w-full bg-[#f5f3ef] text-stone-900 flex flex-col justify-center px-6 md:px-16 lg:px-24 py-24">
     <!-- Floating Magnetic Cursor Hover Button -->
     <div id="project-cursor-btn"
         class="fixed pointer-events-none z-50 opacity-0 scale-50 -translate-x-1/2 -translate-y-1/2 bg-stone-900/90 text-stone-100 backdrop-blur-md px-6 py-3 rounded-full shadow-2xl flex items-center gap-2 text-xs md:text-sm font-sans font-medium tracking-wider uppercase border border-stone-700/50 transition-all duration-300 ease-out">
@@ -46,7 +46,7 @@
                 <div class="lg:col-span-6 project-card-wrap">
                     <a href="{{ route('projects') }}"
                         class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                        <img src="{{ asset('assets/projects/umaiha/conso2.jpg') }}"
+                        <img src="{{ asset('assets/projects/umaiha/conso2.webp') }}"
                             alt="Umaiha Home Interior Living Area"
                             class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy">
@@ -59,7 +59,7 @@
                 <div class="lg:col-span-6 lg:mt-16 project-card-wrap">
                     <a href="{{ route('projects') }}"
                         class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                        <img src="{{ asset('assets/projects/umaiha/kcn.png') }}" alt="Umaiha Home Custom Wall Console"
+                        <img src="{{ asset('assets/projects/umaiha/kcn.webp') }}" alt="Umaiha Home Custom Wall Console"
                             class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy">
                         <div
@@ -91,7 +91,7 @@
                 <div class="lg:col-span-6 lg:order-2 project-card-wrap">
                     <a href="{{ route('projects') }}"
                         class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                        <img src="{{ asset('assets/projects/umaiha/wallrob.jpg') }}"
+                        <img src="{{ asset('assets/projects/umaiha/wallrob.webp') }}"
                             alt="Alpha Morgan Bank Executive Lounge"
                             class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy">
@@ -104,7 +104,7 @@
                 <div class="lg:col-span-6 lg:order-1 lg:mt-16 project-card-wrap">
                     <a href="{{ route('projects') }}"
                         class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                        <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-03.jpg') }}"
+                        <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-03.webp') }}"
                             alt="Alpha Morgan Bank Architectural Armchair"
                             class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy">
@@ -137,7 +137,7 @@
                 <div class="lg:col-span-6 project-card-wrap">
                     <a href="{{ route('projects') }}"
                         class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                        <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-05.jpg') }}"
+                        <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-05.webp') }}"
                             alt="Katsina Residence Dining Suite"
                             class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy">
@@ -150,7 +150,7 @@
                 <div class="lg:col-span-6 lg:mt-16 project-card-wrap">
                     <a href="{{ route('projects') }}"
                         class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                        <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-07.jpg') }}"
+                        <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-07.webp') }}"
                             alt="Katsina Residence Living Detail"
                             class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy">
@@ -183,7 +183,7 @@
                 <div class="lg:col-span-6 lg:order-2 project-card-wrap">
                     <a href="{{ route('projects') }}"
                         class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                        <img src="{{ asset('assets/projects/umaiha/cons3.jpg') }}"
+                        <img src="{{ asset('assets/projects/umaiha/cons3.webp') }}"
                             alt="Eko Atlantic Villa Waterfront Living Suite"
                             class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy">
@@ -196,7 +196,7 @@
                 <div class="lg:col-span-6 lg:order-1 lg:mt-16 project-card-wrap">
                     <a href="{{ route('projects') }}"
                         class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                        <img src="{{ asset('assets/projects/umaiha/kcn3.jpg') }}"
+                        <img src="{{ asset('assets/projects/umaiha/kcn3.webp') }}"
                             alt="Eko Atlantic Villa Fluted Cabinet Panel"
                             class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy">
@@ -229,7 +229,7 @@
                 <div class="lg:col-span-6 project-card-wrap">
                     <a href="{{ route('projects') }}"
                         class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                        <img src="{{ asset('assets/projects/umaiha/kc2.jpg') }}" alt="Victoria Island Penthouse Lounge"
+                        <img src="{{ asset('assets/projects/umaiha/kc2.webp') }}" alt="Victoria Island Penthouse Lounge"
                             class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy">
                         <div
@@ -241,7 +241,7 @@
                 <div class="lg:col-span-6 lg:mt-16 project-card-wrap">
                     <a href="{{ route('projects') }}"
                         class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                        <img src="{{ asset('assets/projects/umaiha/cons4.jpg') }}"
+                        <img src="{{ asset('assets/projects/umaiha/cons4.webp') }}"
                             alt="Victoria Island Penthouse Architectural Seating"
                             class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy">

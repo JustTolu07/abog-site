@@ -1,4 +1,4 @@
-<section id="process-page" class="process-section relative z-40 w-full bg-[#f5f3ef] text-stone-900 select-none overflow-hidden">
+<section id="process-page" class="process-section relative z-40 w-full bg-[#f5f3ef] text-stone-900 overflow-hidden">
     <!-- 1. HERO SECTION -->
     <div data-header-theme="light" class="pt-32 pb-20 px-6 md:px-16 lg:px-24 border-b border-stone-300/60 relative">
         <!-- Subtle background grid lines for architectural art direction -->
@@ -29,7 +29,7 @@
                     <div class="relative w-full max-w-md group">
                         <div class="absolute -inset-2 bg-[#8c7b6d]/15 rounded-2xl blur-lg group-hover:bg-[#8c7b6d]/25 transition-all duration-500"></div>
                         <div class="relative overflow-hidden rounded-2xl border border-stone-300/80 bg-stone-200 shadow-2xl">
-                            <img src="{{ asset('assets/process/hero-workshop.png') }}" 
+                            <img src="{{ asset('assets/process/hero-workshop.webp') }}" 
                                  alt="ABOG Master Woodworking Workshop" 
                                  class="w-full h-[400px] md:h-[460px] object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
                             <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent"></div>
@@ -151,7 +151,7 @@
                         </div>
 
                         <div class="relative overflow-hidden rounded-xl mb-8 group">
-                            <img src="{{ asset('assets/process/01-understand.png') }}" 
+                            <img src="{{ asset('assets/process/01-understand.webp') }}" 
                                  alt="Understand - Client Consultation & Spatial Briefing" 
                                  class="w-full h-[320px] md:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105" />
                             <div class="absolute bottom-4 right-4 bg-stone-950/80 backdrop-blur-md text-white text-xs font-mono px-3 py-1.5 rounded-md">
@@ -192,7 +192,7 @@
                         </div>
 
                         <div class="relative overflow-hidden rounded-xl mb-8 group">
-                            <img src="{{ asset('assets/process/02-design.png') }}" 
+                            <img src="{{ asset('assets/process/02-design.webp') }}" 
                                  alt="Design - Architectural Drawings & Drafting" 
                                  class="w-full h-[320px] md:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105" />
                             <div class="absolute bottom-4 right-4 bg-stone-950/80 backdrop-blur-md text-white text-xs font-mono px-3 py-1.5 rounded-md">
@@ -233,7 +233,7 @@
                         </div>
 
                         <div class="relative overflow-hidden rounded-xl mb-8 group">
-                            <img src="{{ asset('assets/process/03-material.png') }}" 
+                            <img src="{{ asset('assets/process/03-material.webp') }}" 
                                  alt="Material - Hardwoods, Metals & Textiles" 
                                  class="w-full h-[320px] md:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105" />
                             <div class="absolute bottom-4 right-4 bg-stone-950/80 backdrop-blur-md text-white text-xs font-mono px-3 py-1.5 rounded-md">
@@ -274,7 +274,7 @@
                         </div>
 
                         <div class="relative overflow-hidden rounded-xl mb-8 group">
-                            <img src="{{ asset('assets/process/04-make.png') }}" 
+                            <img src="{{ asset('assets/process/04-make.webp') }}" 
                                  alt="Make - Artisan Woodworking Craftsman" 
                                  class="w-full h-[320px] md:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105" />
                             <div class="absolute bottom-4 right-4 bg-stone-950/80 backdrop-blur-md text-white text-xs font-mono px-3 py-1.5 rounded-md">
@@ -315,7 +315,7 @@
                         </div>
 
                         <div class="relative overflow-hidden rounded-xl mb-8 group">
-                            <img src="{{ asset('assets/process/05-refine.png') }}" 
+                            <img src="{{ asset('assets/process/05-refine.webp') }}" 
                                  alt="Refine - Micro Detail Sanding & Finishing" 
                                  class="w-full h-[320px] md:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105" />
                             <div class="absolute bottom-4 right-4 bg-stone-950/80 backdrop-blur-md text-white text-xs font-mono px-3 py-1.5 rounded-md">
@@ -356,7 +356,7 @@
                         </div>
 
                         <div class="relative overflow-hidden rounded-xl mb-8 group">
-                            <img src="{{ asset('assets/process/06-deliver.jpg') }}" 
+                            <img src="{{ asset('assets/process/06-deliver.webp') }}" 
                                  alt="Deliver - Installation in Modern Residence" 
                                  class="w-full h-[320px] md:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105" />
                             <div class="absolute bottom-4 right-4 bg-stone-950/80 backdrop-blur-md text-white text-xs font-mono px-3 py-1.5 rounded-md">
@@ -393,7 +393,7 @@
     </div>
 
     <!-- 3. THE SIGNATURE INTERACTION: PINNED GSAP SEQUENCE -->
-    <div id="signature-sequence-wrapper" data-header-theme="dark" class="relative bg-stone-950 text-stone-100 py-24 select-none">
+    <div id="signature-sequence-wrapper" data-header-theme="dark" class="relative bg-stone-950 text-stone-100 py-24">
         <div id="signature-pinned-container" class="max-w-7xl mx-auto px-6 md:px-16 lg:px-24">
             
             <div class="text-center max-w-3xl mx-auto mb-12">
@@ -432,7 +432,7 @@
 
                 <!-- Layer 2: DRAWING -->
                 <div class="sig-layer absolute inset-0 flex flex-col items-center justify-center p-8 bg-[#151719] text-center transition-opacity duration-500 opacity-0 pointer-events-none z-20" data-layer="1">
-                    <img src="{{ asset('assets/process/02-design.png') }}" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay" />
+                    <img src="{{ asset('assets/process/02-design.webp') }}" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay" />
                     <div class="relative z-10 max-w-xl">
                         <span class="text-xs font-mono tracking-widest text-[#8c7b6d] uppercase mb-2 block">Stage 02 — Precision Blueprint</span>
                         <h3 class="font-display font-extrabold text-3xl md:text-5xl text-white">MILLIMETER LINES & CAD TOLERANCES</h3>
@@ -442,7 +442,7 @@
 
                 <!-- Layer 3: MATERIAL -->
                 <div class="sig-layer absolute inset-0 flex flex-col items-center justify-center p-8 bg-[#1c1714] text-center transition-opacity duration-500 opacity-0 pointer-events-none z-30" data-layer="2">
-                    <img src="{{ asset('assets/process/03-material.png') }}" class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-screen" />
+                    <img src="{{ asset('assets/process/03-material.webp') }}" class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-screen" />
                     <div class="relative z-10 max-w-xl">
                         <span class="text-xs font-mono tracking-widest text-[#8c7b6d] uppercase mb-2 block">Stage 03 — Grid & Grain</span>
                         <h3 class="font-display font-extrabold text-3xl md:text-5xl text-white">SOLID HARDWOOD & BURNISHED BRASS</h3>
@@ -452,7 +452,7 @@
 
                 <!-- Layer 4: OBJECT -->
                 <div class="sig-layer absolute inset-0 flex flex-col items-center justify-center p-8 bg-[#121110] text-center transition-opacity duration-500 opacity-0 pointer-events-none z-40" data-layer="3">
-                    <img src="{{ asset('assets/process/04-make.png') }}" class="absolute inset-0 w-full h-full object-cover opacity-50" />
+                    <img src="{{ asset('assets/process/04-make.webp') }}" class="absolute inset-0 w-full h-full object-cover opacity-50" />
                     <div class="relative z-10 max-w-xl">
                         <span class="text-xs font-mono tracking-widest text-[#8c7b6d] uppercase mb-2 block">Stage 04 — Workshop Form</span>
                         <h3 class="font-display font-extrabold text-3xl md:text-5xl text-white">HAND-PLANE & MORTISE JOINERY</h3>
@@ -462,7 +462,7 @@
 
                 <!-- Layer 5: SPACE -->
                 <div class="sig-layer absolute inset-0 flex flex-col items-center justify-center p-8 bg-black text-center transition-opacity duration-500 opacity-0 pointer-events-none z-50" data-layer="4">
-                    <img src="{{ asset('assets/process/06-deliver.jpg') }}" class="absolute inset-0 w-full h-full object-cover" />
+                    <img src="{{ asset('assets/process/06-deliver.webp') }}" class="absolute inset-0 w-full h-full object-cover" />
                     <div class="absolute inset-0 bg-stone-950/60 backdrop-blur-[2px]"></div>
                     <div class="relative z-10 max-w-2xl px-4">
                         <span class="text-xs font-mono tracking-widest text-[#d9c5b2] uppercase mb-2 block">Stage 05 — Architectural Belonging</span>
@@ -505,7 +505,7 @@
 
                 <div class="lg:col-span-6">
                     <div class="relative rounded-2xl overflow-hidden border border-stone-300 shadow-2xl group">
-                        <img src="{{ asset('assets/process/human-craftsman.png') }}" 
+                        <img src="{{ asset('assets/process/human-craftsman.webp') }}" 
                              alt="Abog Master Craftsman & Founder" 
                              class="w-full h-[480px] md:h-[540px] object-cover transition-transform duration-700 group-hover:scale-105" />
                         <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/20 to-transparent"></div>
@@ -551,7 +551,7 @@
             </div>
 
             <div class="relative rounded-3xl overflow-hidden border border-stone-800 h-[400px] md:h-[500px]">
-                <img src="{{ asset('assets/process/result-space.jpg') }}" 
+                <img src="{{ asset('assets/process/result-space.webp') }}" 
                      alt="Completed Abog Architectural Living Space" 
                      class="w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-stone-950/40"></div>
@@ -564,7 +564,7 @@
     </div>
 
     <!-- 6. FINAL CTA -->
-    <div data-header-theme="light" class="py-24 px-6 md:px-16 lg:px-24 bg-[#f5f3ef] border-t border-stone-300 text-center select-none">
+    <div data-header-theme="light" class="py-24 px-6 md:px-16 lg:px-24 bg-[#f5f3ef] border-t border-stone-300 text-center">
         <div class="max-w-4xl mx-auto">
             <span class="text-[#8c7b6d] font-mono text-xs md:text-sm tracking-[0.25em] uppercase block mb-3">Next Steps</span>
             <h2 class="font-display font-black text-4xl md:text-6xl text-stone-900 tracking-tight mb-6">
@@ -582,9 +582,9 @@
                     </span>
                 </a>
 
-                <a href="#footer-section" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-transparent hover:bg-stone-200 text-stone-900 font-sans text-base font-medium rounded-full border border-stone-400 transition-all duration-300">
+                <button type="button" data-product-title="General enquiry" data-product-category="Project consultation" class="open-quote-modal cursor-pointer w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-transparent hover:bg-stone-200 text-stone-900 font-sans text-base font-medium rounded-full border border-stone-400 transition-all duration-300">
                     <span>START A PROJECT</span>
-                </a>
+                </button>
             </div>
         </div>
     </div>

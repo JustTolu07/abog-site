@@ -1,117 +1,95 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quotes & Orders - ABog Admin</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-stone-50 font-sans text-stone-900 flex h-screen overflow-hidden">
+@extends('layouts.admin')
 
-    <!-- Sidebar -->
-    <aside class="w-64 bg-stone-950 text-stone-300 flex flex-col hidden md:flex">
-        <div class="h-16 flex items-center px-6 border-b border-stone-800">
-            <h1 class="text-xl font-black tracking-widest text-white font-display">ABOG ADMIN</h1>
+@section('title', 'Quote requests')
+@section('heading', 'Quote requests')
+@section('subheading', 'Enquiries from the website. Reply fast: first responders win the job.')
+
+@section('actions')
+    <a href="{{ route('admin.quotes.export', array_filter(['status' => $status, 'q' => $search])) }}" class="inline-flex items-center rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold hover:bg-stone-50">Export CSV</a>
+@endsection
+
+@section('content')
+    @php $all = $counts->sum(); @endphp
+    <nav class="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" aria-label="Filter by status">
+        <a href="{{ route('admin.quotes.index', array_filter(['q' => $search])) }}" class="shrink-0 rounded-full border px-4 py-2 text-sm font-semibold {{ ! $status ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white text-stone-700' }}">All ({{ $all }})</a>
+        @foreach (\App\Models\QuoteRequest::STATUSES as $key => $text)
+            <a href="{{ route('admin.quotes.index', array_filter(['status' => $key, 'q' => $search])) }}" class="shrink-0 rounded-full border px-4 py-2 text-sm font-semibold {{ $status === $key ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white text-stone-700' }}">{{ $text }} ({{ $counts[$key] ?? 0 }})</a>
+        @endforeach
+    </nav>
+
+    <form method="GET" action="{{ route('admin.quotes.index') }}" class="mb-5 flex gap-2">
+        @if ($status)<input type="hidden" name="status" value="{{ $status }}">@endif
+        <input type="search" name="q" value="{{ $search }}" placeholder="Search name, phone, email or product…" aria-label="Search quote requests"
+            class="min-w-0 flex-1 rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-base sm:text-sm">
+        <button class="rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white">Search</button>
+    </form>
+
+    @if ($quotes->isEmpty())
+        <div class="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center">
+            <p class="font-bold">{{ $status || $search ? 'No requests match your filters' : 'No quote requests yet' }}</p>
+            <p class="mt-1 text-sm text-stone-500">New enquiries from the quote form appear here instantly.</p>
         </div>
-        <nav class="flex-1 py-6 space-y-2 px-4 overflow-y-auto">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-2.5 hover:bg-stone-800 hover:text-white rounded-md transition-colors">
-                <span class="mr-3">📊</span> Dashboard
-            </a>
-            <a href="{{ route('admin.products.index') }}" class="flex items-center px-4 py-2.5 hover:bg-stone-800 hover:text-white rounded-md transition-colors">
-                <span class="mr-3">🛋️</span> Products
-            </a>
-            <a href="{{ route('admin.quotes.index') }}" class="flex items-center px-4 py-2.5 bg-stone-800 text-white rounded-md transition-colors">
-                <span class="mr-3">📨</span> Quotes & Orders
-            </a>
-        </nav>
-        <div class="p-4 border-t border-stone-800">
-            <div class="flex items-center justify-between">
-                <span class="text-sm">{{ auth()->user()->name }}</span>
-                <form method="POST" action="{{ route('admin.logout') }}">
-                    @csrf
-                    <button type="submit" class="text-xs text-stone-500 hover:text-white">Logout</button>
-                </form>
-            </div>
-        </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="flex-1 flex flex-col h-screen overflow-hidden">
-        <!-- Header -->
-        <header class="h-16 bg-white border-b border-stone-200 flex items-center px-8">
-            <h2 class="text-lg font-medium">Quotes & Orders</h2>
-        </header>
-
-        <!-- Scrollable content -->
-        <div class="flex-1 overflow-y-auto p-8">
-            <div class="max-w-7xl mx-auto space-y-6">
-
-                @if(session('success'))
-                    <div class="rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-                        {{ session('success') }}
+    @else
+        {{-- Mobile: cards --}}
+        <ul class="space-y-3 md:hidden">
+            @foreach ($quotes as $quote)
+                <li class="rounded-2xl border {{ $quote->status === 'NEW' ? 'border-amber-300' : 'border-stone-200' }} bg-white p-4">
+                    <a href="{{ route('admin.quotes.show', $quote) }}" class="block">
+                        <div class="flex items-start justify-between gap-3">
+                            <p class="font-bold">{{ $quote->name }}</p>
+                            <x-admin.status :status="$quote->status" />
+                        </div>
+                        <p class="mt-1 text-sm text-stone-600">{{ $quote->product->name ?? $quote->product_name ?? 'General enquiry' }}</p>
+                        <p class="mt-1 text-xs text-stone-500">{{ $quote->created_at?->format('j M Y, H:i') }}</p>
+                    </a>
+                    <div class="mt-3 grid grid-cols-3 gap-2 text-center text-sm font-semibold">
+                        @if ($quote->phone)<a href="tel:{{ $quote->phone }}" class="rounded-lg bg-stone-900 py-2.5 text-white">Call</a>@endif
+                        @if ($quote->whatsapp_number)<a href="https://wa.me/{{ $quote->whatsapp_number }}" target="_blank" rel="noopener" class="rounded-lg bg-[#25D366] py-2.5 text-white">WhatsApp</a>@endif
+                        @if ($quote->email)<a href="mailto:{{ $quote->email }}" class="rounded-lg border border-stone-300 py-2.5">Email</a>@endif
                     </div>
-                @endif
-                
-                <div class="bg-white rounded-xl shadow-sm border border-stone-100 overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-left">
-                            <thead class="text-xs text-stone-500 uppercase bg-stone-50 border-b border-stone-100">
-                                <tr>
-                                    <th class="px-6 py-4 font-medium">Date</th>
-                                    <th class="px-6 py-4 font-medium">Customer Details</th>
-                                    <th class="px-6 py-4 font-medium">Product</th>
-                                    <th class="px-6 py-4 font-medium">Message</th>
-                                    <th class="px-6 py-4 font-medium text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-stone-100">
-                                @forelse($quotes as $quote)
-                                <tr class="hover:bg-stone-50 transition-colors">
-                                    <td class="px-6 py-4 whitespace-nowrap text-stone-500">
-                                        {{ $quote->created_at->format('M d, Y g:i A') }}
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <p class="font-medium text-stone-900">{{ $quote->name }}</p>
-                                        <p class="text-xs text-stone-500">{{ $quote->email }}</p>
-                                        @if($quote->phone)
-                                            <p class="text-xs text-stone-500">{{ $quote->phone }}</p>
-                                        @endif
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        @if($quote->product)
-                                            <span class="inline-flex items-center rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-800">
-                                                {{ $quote->product->name }}
-                                            </span>
-                                        @else
-                                            <span class="text-stone-400">General Inquiry</span>
-                                        @endif
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <p class="text-stone-600 max-w-xs truncate" title="{{ $quote->message }}">{{ $quote->message ?? 'No message provided.' }}</p>
-                                    </td>
-                                    <td class="px-6 py-4 text-right whitespace-nowrap">
-                                        <form action="{{ route('admin.quotes.destroy', $quote->id) }}" method="POST" onsubmit="return confirm('Delete this quote request?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="text-red-500 hover:text-red-700">Delete</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="5" class="px-6 py-12 text-center text-stone-500">
-                                        No quote requests or orders found yet.
-                                    </td>
-                                </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                </li>
+            @endforeach
+        </ul>
 
-            </div>
+        {{-- Desktop: table --}}
+        <div class="hidden overflow-hidden rounded-2xl border border-stone-200 bg-white md:block">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-stone-50 text-xs uppercase tracking-wider text-stone-500">
+                    <tr>
+                        <th scope="col" class="px-5 py-3">Received</th>
+                        <th scope="col" class="px-5 py-3">Customer</th>
+                        <th scope="col" class="px-5 py-3">Interested in</th>
+                        <th scope="col" class="px-5 py-3">Status</th>
+                        <th scope="col" class="px-5 py-3 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100">
+                    @foreach ($quotes as $quote)
+                        <tr class="{{ $quote->status === 'NEW' ? 'bg-amber-50/50' : '' }} hover:bg-stone-50">
+                            <td class="whitespace-nowrap px-5 py-3 text-stone-500">{{ $quote->created_at?->format('j M Y') }}<br><span class="text-xs">{{ $quote->created_at?->format('H:i') }}</span></td>
+                            <td class="px-5 py-3">
+                                <a href="{{ route('admin.quotes.show', $quote) }}" class="font-semibold hover:text-[#8c7b6d]">{{ $quote->name }}</a>
+                                <p class="text-xs text-stone-500">{{ $quote->phone }}{{ $quote->phone && $quote->email ? ' · ' : '' }}{{ $quote->email }}</p>
+                            </td>
+                            <td class="px-5 py-3">
+                                {{ $quote->product->name ?? $quote->product_name ?? 'General enquiry' }}
+                                @if ($quote->project_type)<p class="text-xs text-stone-500">{{ $quote->project_type }}</p>@endif
+                            </td>
+                            <td class="px-5 py-3"><x-admin.status :status="$quote->status" /></td>
+                            <td class="px-5 py-3">
+                                <div class="flex items-center justify-end gap-2">
+                                    <a href="{{ route('admin.quotes.show', $quote) }}" class="rounded-lg bg-stone-900 px-3 py-1.5 font-semibold text-white hover:bg-[#8c7b6d]">Open</a>
+                                    <form method="POST" action="{{ route('admin.quotes.destroy', $quote) }}" data-confirm="Delete this quote request from {{ $quote->name }}?">@csrf @method('DELETE')
+                                        <button class="rounded-lg px-3 py-1.5 text-red-700 hover:bg-red-50">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
-    </main>
 
-</body>
-</html>
+        {{ $quotes->links('vendor.pagination.admin') }}
+    @endif
+@endsection

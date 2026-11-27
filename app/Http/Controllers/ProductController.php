@@ -2,21 +2,30 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Category;
 use App\Models\Product;
 
 class ProductController extends Controller
 {
-    // The 'show' method handles requests for a single product view
     public function show($category, $product)
     {
-        // Fetches the product from the database using the Model.
-        // 'where' filters by slug, 'with' eager-loads related models to prevent N+1 query problems.
-        // 'firstOrFail' retrieves the first matching record or throws a 404 Not Found exception if it doesn't exist.
-        $prod = Product::where('slug', $product)->with('images','category')->firstOrFail();
-        
-        // Returns the View ('products.show' maps to resources/views/products/show.blade.php)
-        // and passes the retrieved product data to it.
-        return view('products.show', ['product' => $prod]);
+        $cat = Category::where('slug', $category)->where('active', true)->firstOrFail();
+
+        // The product must belong to this category and be published (previously any slug resolved, even drafts).
+        $prod = Product::where('slug', $product)
+            ->where('category_id', $cat->id)
+            ->where('published', true)
+            ->with('images', 'category')
+            ->firstOrFail();
+
+        $related = Product::where('category_id', $cat->id)
+            ->where('published', true)
+            ->where('id', '!=', $prod->id)
+            ->with('images')
+            ->orderBy('display_order')
+            ->take(3)
+            ->get();
+
+        return view('products.show', ['product' => $prod, 'category' => $cat, 'related' => $related]);
     }
 }

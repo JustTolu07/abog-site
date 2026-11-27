@@ -17,6 +17,7 @@ export function initNavigation() {
     
     if (toggleBtn && overlay) {
         let isOpen = false;
+        overlay.inert = true;
         let tl = gsap.timeline({ paused: true });
 
         tl.to(overlay, {
@@ -51,6 +52,8 @@ export function initNavigation() {
             isOpen = !isOpen;
             toggleBtn.setAttribute('aria-expanded', isOpen);
             overlay.setAttribute('aria-hidden', !isOpen);
+            overlay.inert = !isOpen;
+            if (isOpen) { window.__lenis?.stop(); } else { window.__lenis?.start(); }
 
             if (isOpen) {
                 tl.play();
@@ -66,6 +69,8 @@ export function initNavigation() {
                     isOpen = false;
                     toggleBtn.setAttribute('aria-expanded', 'false');
                     overlay.setAttribute('aria-hidden', 'true');
+                overlay.inert = true;
+                window.__lenis?.start();
                     tl.reverse();
                 });
             }
@@ -76,6 +81,8 @@ export function initNavigation() {
                 isOpen = false;
                 toggleBtn.setAttribute('aria-expanded', 'false');
                 overlay.setAttribute('aria-hidden', 'true');
+                overlay.inert = true;
+                window.__lenis?.start();
                 tl.reverse();
             }
         });
@@ -97,7 +104,13 @@ export function initNavigation() {
         });
     });
 
+    const header = document.getElementById('main-header');
+    const onScrollHeader = () => header && header.classList.toggle('is-scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScrollHeader, { passive: true });
+    onScrollHeader();
+
     function setHeaderTheme(theme) {
+        if (header) header.classList.toggle('is-light', theme === 'dark');
         if (theme === 'dark') {
             if (logoText) logoText.className = 'font-display font-black text-2xl md:text-3xl tracking-tighter transition-colors duration-500 text-stone-900';
             navLinks.forEach(l => {

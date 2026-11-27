@@ -8,19 +8,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class IsAdmin
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
     public function handle(Request $request, Closure $next): Response
     {
-        // Check if the user is authenticated and is an admin
-        if (auth()->check() && auth()->user()->is_admin) {
+        $user = $request->user();
+
+        if ($user && $user->is_admin) {
             return $next($request);
         }
 
-        // If not an admin, abort with a 403 Forbidden response
-        abort(403, 'Unauthorized access.');
+        abort(403, 'You do not have access to this area.');
     }
 }

@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class AdminLoginController extends Controller
 {
@@ -16,31 +19,40 @@ class AdminLoginController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
+            'email' => ['required', 'email', 'max:190'],
+            'password' => ['required', 'string', 'max:255'],
         ]);
 
-        // Attempt to log in. We also check if the user is an admin in the attempt via an extra condition if needed,
-        // but our IsAdmin middleware handles the authorization after authentication.
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        // Throttle per email + IP so one attacker cannot lock everyone out, and one account cannot be hammered.
+        $key = 'admin-login|' . Str::lower($credentials['email']) . '|' . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $seconds = RateLimiter::availableIn($key);
+            throw ValidationException::withMessages([
+                'email' => "Too many sign-in attempts. Please try again in {$seconds} seconds.",
+            ]);
+        }
+
+        // is_admin is part of the credential check, so non-admin accounts get exactly the same
+        // error as a wrong password (no account enumeration).
+        $attempt = [
+            'email' => $credentials['email'],
+            'password' => $credentials['password'],
+            'is_admin' => true,
+        ];
+
+        if (Auth::attempt($attempt)) {
+            RateLimiter::clear($key);
             $request->session()->regenerate();
-            
-            // Check if user is actually an admin
-            if (!Auth::user()->is_admin) {
-                Auth::logout();
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
-                return back()->withErrors([
-                    'email' => 'You do not have administrative access.',
-                ]);
-            }
 
             return redirect()->intended(route('admin.dashboard'));
         }
 
-        return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('email');
+        RateLimiter::hit($key, 300);
+
+        return back()
+            ->withErrors(['email' => 'These credentials do not match our records.'])
+            ->onlyInput('email');
     }
 
     public function logout(Request $request)
@@ -50,6 +62,6 @@ class AdminLoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/admin/login');
+        return redirect()->route('admin.login');
     }
 }

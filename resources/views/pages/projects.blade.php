@@ -84,20 +84,20 @@
                         </div>
 
                         <div class="lg:col-span-6 project-card-wrap">
-                            <a href="#footer-section" class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                                <img src="{{ asset('assets/projects/umaiha/conso2.jpg') }}" alt="Umaiha Home Interior Living Area" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                            <div class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
+                                <img src="{{ asset('assets/projects/umaiha/conso2.webp') }}" alt="Umaiha Home Interior Living Area" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                                 <div class="absolute inset-0 bg-stone-900/10 group-hover/img:bg-transparent transition-colors duration-500"></div>
-                            </a>
+                            </div>
                             <p class="mt-3 text-xs md:text-sm text-stone-600 font-sans leading-relaxed">
                                 Custom mahogany media console and integrated ambient backlighting for main reception room.
                             </p>
                         </div>
 
                         <div class="lg:col-span-6 lg:mt-16 project-card-wrap">
-                            <a href="#footer-section" class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                                <img src="{{ asset('assets/projects/umaiha/kcn.png') }}" alt="Umaiha Home Custom Wall Console" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                            <div class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
+                                <img src="{{ asset('assets/projects/umaiha/kcn.webp') }}" alt="Umaiha Home Custom Wall Console" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                                 <div class="absolute inset-0 bg-stone-900/10 group-hover/img:bg-transparent transition-colors duration-500"></div>
-                            </a>
+                            </div>
                             <p class="mt-3 text-xs md:text-sm text-stone-600 font-sans leading-relaxed">
                                 Precision-engineered acoustic wall panelling and floating storage systems.
                             </p>
@@ -122,20 +122,20 @@
                         </div>
 
                         <div class="lg:col-span-6 lg:order-2 project-card-wrap">
-                            <a href="#footer-section" class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                                <img src="{{ asset('assets/projects/umaiha/wallrob.jpg') }}" alt="Alpha Morgan Bank Executive Suite" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                            <div class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
+                                <img src="{{ asset('assets/projects/umaiha/wallrob.webp') }}" alt="Alpha Morgan Bank Executive Suite" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                                 <div class="absolute inset-0 bg-stone-900/10 group-hover/img:bg-transparent transition-colors duration-500"></div>
-                            </a>
+                            </div>
                             <p class="mt-3 text-xs md:text-sm text-stone-600 font-sans leading-relaxed">
                                 Executive office fluted timber wardrobe partitions and acoustic wall cladding.
                             </p>
                         </div>
 
                         <div class="lg:col-span-6 lg:order-1 lg:mt-16 project-card-wrap">
-                            <a href="#footer-section" class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                                <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-03.jpg') }}" alt="Alpha Morgan Bank Executive Lounge" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                            <div class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
+                                <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-03.webp') }}" alt="Alpha Morgan Bank Executive Lounge" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                                 <div class="absolute inset-0 bg-stone-900/10 group-hover/img:bg-transparent transition-colors duration-500"></div>
-                            </a>
+                            </div>
                             <p class="mt-3 text-xs md:text-sm text-stone-600 font-sans leading-relaxed">
                                 Bespoke executive lounge seating and solid wood accent detailing.
                             </p>
@@ -160,20 +160,20 @@
                         </div>
 
                         <div class="lg:col-span-6 project-card-wrap">
-                            <a href="#footer-section" class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                                <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-05.jpg') }}" alt="Katsina Residence Dining Suite" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                            <div class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
+                                <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-05.webp') }}" alt="Katsina Residence Dining Suite" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                                 <div class="absolute inset-0 bg-stone-900/10 group-hover/img:bg-transparent transition-colors duration-500"></div>
-                            </a>
+                            </div>
                             <p class="mt-3 text-xs md:text-sm text-stone-600 font-sans leading-relaxed">
                                 Hand-finished solid teak dining table and custom ergonomic seating.
                             </p>
                         </div>
 
                         <div class="lg:col-span-6 lg:mt-16 project-card-wrap">
-                            <a href="#footer-section" class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                                <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-07.jpg') }}" alt="Katsina Residence Living Detail" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                            <div class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
+                                <img src="{{ asset('assets/projects/umaiha/photo_2026-08-21_08-01-07.webp') }}" alt="Katsina Residence Living Detail" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                                 <div class="absolute inset-0 bg-stone-900/10 group-hover/img:bg-transparent transition-colors duration-500"></div>
-                            </a>
+                            </div>
                             <p class="mt-3 text-xs md:text-sm text-stone-600 font-sans leading-relaxed">
                                 Custom architectural wall panelling with integrated lighting channels.
                             </p>
@@ -198,20 +198,20 @@
                         </div>
 
                         <div class="lg:col-span-6 lg:order-2 project-card-wrap">
-                            <a href="#footer-section" class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                                <img src="{{ asset('assets/projects/umaiha/cons3.jpg') }}" alt="Eko Atlantic Villa Waterfront Suite" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                            <div class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
+                                <img src="{{ asset('assets/projects/umaiha/cons3.webp') }}" alt="Eko Atlantic Villa Waterfront Suite" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                                 <div class="absolute inset-0 bg-stone-900/10 group-hover/img:bg-transparent transition-colors duration-500"></div>
-                            </a>
+                            </div>
                             <p class="mt-3 text-xs md:text-sm text-stone-600 font-sans leading-relaxed">
                                 Waterfront master suite built with climate-resistant kiln-dried hardwoods.
                             </p>
                         </div>
 
                         <div class="lg:col-span-6 lg:order-1 lg:mt-16 project-card-wrap">
-                            <a href="#footer-section" class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                                <img src="{{ asset('assets/projects/umaiha/kcn3.jpg') }}" alt="Eko Atlantic Villa Cabinet Panel" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                            <div class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
+                                <img src="{{ asset('assets/projects/umaiha/kcn3.webp') }}" alt="Eko Atlantic Villa Cabinet Panel" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                                 <div class="absolute inset-0 bg-stone-900/10 group-hover/img:bg-transparent transition-colors duration-500"></div>
-                            </a>
+                            </div>
                             <p class="mt-3 text-xs md:text-sm text-stone-600 font-sans leading-relaxed">
                                 Fluted accent cabinet doors and precision brass hardware joinery.
                             </p>
@@ -236,20 +236,20 @@
                         </div>
 
                         <div class="lg:col-span-6 project-card-wrap">
-                            <a href="#footer-section" class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                                <img src="{{ asset('assets/projects/umaiha/kc2.jpg') }}" alt="Victoria Island Penthouse Lounge" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                            <div class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
+                                <img src="{{ asset('assets/projects/umaiha/kc2.webp') }}" alt="Victoria Island Penthouse Lounge" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                                 <div class="absolute inset-0 bg-stone-900/10 group-hover/img:bg-transparent transition-colors duration-500"></div>
-                            </a>
+                            </div>
                             <p class="mt-3 text-xs md:text-sm text-stone-600 font-sans leading-relaxed">
                                 Panoramic lounge seating suite crafted to specification.
                             </p>
                         </div>
 
                         <div class="lg:col-span-6 lg:mt-16 project-card-wrap">
-                            <a href="#footer-section" class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
-                                <img src="{{ asset('assets/projects/umaiha/cons4.jpg') }}" alt="Victoria Island Penthouse Seating" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
+                            <div class="project-card block overflow-hidden rounded-2xl shadow-xl aspect-[4/3] relative bg-stone-200 group/img">
+                                <img src="{{ asset('assets/projects/umaiha/cons4.webp') }}" alt="Victoria Island Penthouse Seating" class="w-full h-full object-cover object-center group-hover/img:scale-105 transition-transform duration-700 ease-out" loading="lazy">
                                 <div class="absolute inset-0 bg-stone-900/10 group-hover/img:bg-transparent transition-colors duration-500"></div>
-                            </a>
+                            </div>
                             <p class="mt-3 text-xs md:text-sm text-stone-600 font-sans leading-relaxed">
                                 Modern architectural credenza and low-profile accent seating.
                             </p>
@@ -276,12 +276,12 @@
                     </p>
                 </div>
                 <div class="lg:col-span-4 flex lg:justify-end">
-                    <a href="#footer-section" class="inline-flex items-center pl-7 pr-3 py-4 bg-[#8C7B6D] hover:bg-[#9C8C7D] text-white font-sans font-semibold text-sm rounded-full tracking-wider uppercase transition-all duration-300 shadow-2xl group">
+                    <button type="button" data-product-title="General enquiry" data-product-category="Project consultation" class="open-quote-modal cursor-pointer inline-flex items-center pl-7 pr-3 py-4 bg-[#8C7B6D] hover:bg-[#9C8C7D] text-white font-sans font-semibold text-sm rounded-full tracking-wider uppercase transition-all duration-300 shadow-2xl group">
                         <span>Request Consultation</span>
                         <span class="w-8 h-8 ml-4 rounded-full bg-white text-[#8C7B6D] flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
                             &rarr;
                         </span>
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>

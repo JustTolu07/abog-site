@@ -3,10 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-
-use App\Models\Product;
 use App\Models\Category;
+use App\Models\Product;
 use App\Models\QuoteRequest;
 
 class DashboardController extends Controller
@@ -14,12 +12,17 @@ class DashboardController extends Controller
     public function index()
     {
         $stats = [
-            'total_products' => Product::count(),
-            'total_categories' => Category::count(),
+            'new_quotes' => QuoteRequest::where('status', 'NEW')->count(),
             'total_quotes' => QuoteRequest::count(),
-            'recent_quotes' => QuoteRequest::orderBy('created_at', 'desc')->take(5)->get(),
+            'quotes_week' => QuoteRequest::where('created_at', '>=', now()->subDays(7))->count(),
+            'products' => Product::count(),
+            'published' => Product::where('published', true)->count(),
+            'categories' => Category::count(),
         ];
 
-        return view('admin.dashboard', compact('stats'));
+        $recentQuotes = QuoteRequest::with('product')->orderByDesc('created_at')->limit(6)->get();
+        $needsAttention = Category::where('active', true)->doesntHave('items')->count();
+
+        return view('admin.dashboard', compact('stats', 'recentQuotes', 'needsAttention'));
     }
 }
